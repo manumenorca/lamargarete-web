@@ -242,7 +242,7 @@ scene.add(sun, sun.target);
 const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.88, metalness: 0, ...o });
 const M = {
   grass: mat('#8daa62'), gravel: mat('#d8d0bf'), mares: mat('#c9a066'), terracotta: mat('#b5735a'), barBrown: mat('#5c3b25', { roughness: 0.6 }), barTop: mat('#4b3a2b', { roughness: 0.45 }),
-  outChair: mat('#9a6a45', { roughness: 0.7 }), stage: mat('#6e4b31', { roughness: 0.6 }),
+  outChair: mat('#262626', { roughness: 0.6 }), stage: mat('#6e4b31', { roughness: 0.6 }),
   canopy: mat('#92a87a', { flatShading: true, transparent: true, opacity: 0.92, depthWrite: false }), canopy2: mat('#7e9767', { flatShading: true, transparent: true, opacity: 0.92, depthWrite: false }),
   petal: mat('#ffffff', { roughness: 0.4, emissive: '#ffffff', emissiveIntensity: 0.25 }), yolk: mat('#ff8a00', { roughness: 0.5, emissive: '#ff8a00', emissiveIntensity: 0.2 }),
   wall: mat('#f7f5f0'), floor: mat('#cec3b0'), floorBar: mat('#cbbfac'), wet: mat('#e2e5e4'),
@@ -405,8 +405,7 @@ function add(key, geo, m, g, u, v, y = 0, rot = 0) {
   inst.get(key).list.push([u, v, y, rot]);
 }
 function table4(g, u, v, chairMat, key) {
-  add(key + 'top', PROTO.tableTop, M.top, g, u, v);
-  add(key + 'base', PROTO.tableBase, M.metal, g, u, v);
+  add(key + 'top', PROTO.woodTable, M.wood, g, u, v);   // mesas de madera
   [[0, 0.5], [0, -0.5], [0.5, 0], [-0.5, 0]].forEach(([du, dv]) => {
     const d = P(u + du, v + dv).sub(P(u, v));
     add(key + 'chair', PROTO.chair, chairMat, g, u + du, v + dv, 0, Math.atan2(d.x, d.z));
@@ -528,8 +527,7 @@ function tableIn(u, v, sides) {
     add('inC', PROTO.menWood, M.wood, GB, u + du, v + dv, 0, r); add('inB', PROTO.menBack, M.black, GB, u + du, v + dv, 0, r); });
 }
 const FOUR = [[0, 0.5], [0, -0.5], [0.5, 0], [-0.5, 0]], TWO = [[0.5, 0], [-0.5, 0]];
-[[4.0, [1.1, 2.55, 4.0]], [6.6, [1.1, 2.55, 4.0]]].forEach(([u, vs]) => vs.forEach(v => tableIn(u, v, FOUR)));
-[12.3, 14.3].forEach(u => tableIn(u, 4.2, TWO));
+// dentro no hay mesas ni sillas (la sala queda libre)
 // zona clientes tables
 // escenario elevado al fondo de la sala
 box(GB, 0.35, 2.9, 0.55, 4.55, 0.02, 0.36, M.stage);
