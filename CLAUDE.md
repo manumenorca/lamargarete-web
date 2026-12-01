@@ -6,6 +6,7 @@ Web estática de La Margarete, bar con jardín en Ciutadella (Menorca). Se publi
 - `contenido.js`: **todo lo que se cambia a menudo**: carta y precios, horario, aviso de arriba, agenda de DJs, redes sociales, fotos. Casi todos los cambios van aquí.
 - `index.html`: diseño (colores, tipografías, estructura). Tocar solo si Manu pide cambiar el aspecto.
 - `fotos/`: imágenes. Antes de subir una foto, redúcela a un máximo de 1600 px de ancho y calidad JPG ~80 para que la web cargue rápido.
+- `jardin-3d.html`: el jardín en 3D con el juego de las margaritas (página aparte, enlazada con el botón «El jardí en 3D» de la portada). Lleva sus propios textos en los cuatro idiomas en el diccionario `I18N` del propio archivo y usa la misma elección de idioma que la web (guarda `idioma`). Se genera desde la maqueta 3D que Claude hizo con Manu; si cambias algo del local (mobiliario, árboles…), cámbialo aquí.
 - `CNAME`: dominio de la web (lo creó GitHub al poner el dominio en Settings → Pages). No tocar.
 
 ## Cómo hacer un cambio
